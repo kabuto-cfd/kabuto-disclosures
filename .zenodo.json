@@ -1,12 +1,21 @@
 {
   "title": "Kabuto CFD technical disclosures",
-  "description": "Technical notes on meshing for computational fluid dynamics, published by Kabuto CFD so that the methods they describe are available to everyone.",
+  "description": "Technical notes on meshing for computational fluid dynamics, published by Kabuto CFD so that the methods they describe are available to everyone. KC-DISC-0001: Ending boundary layers in a narrow gap so that one row of volume elements fits between them.",
   "upload_type": "publication",
   "publication_type": "technicalnote",
-  "creators": [{"name": "Kabuto CFD"}],
+  "creators": [
+    {
+      "name": "Kabuto CFD"
+    }
+  ],
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "keywords": ["mesh generation", "computational fluid dynamics", "boundary layer mesh", "polyhedral mesh"],
-  "version": "0"
+  "keywords": [
+    "mesh generation",
+    "computational fluid dynamics",
+    "boundary layer mesh",
+    "polyhedral mesh"
+  ],
+  "version": "disc-0001"
 }

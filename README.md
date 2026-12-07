@@ -9,5 +9,6 @@ carries a note is its publication date.
 
 | Number | Title | First released | DOI |
 |---|---|---|---|
+| KC-DISC-0001 | [Ending boundary layers in a narrow gap so that one row of volume elements fits between them](0001-a0-gap-layers.md) | 2026-12-08 | (added after the release) |
 
 Text and figures: [CC BY 4.0](LICENSE). Cite a note by its number, title and DOI.
