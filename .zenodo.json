@@ -1,0 +1,12 @@
+{
+  "title": "Kabuto CFD technical disclosures",
+  "description": "Technical notes on meshing for computational fluid dynamics, published by Kabuto CFD so that the methods they describe are available to everyone.",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "creators": [{"name": "Kabuto CFD"}],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["mesh generation", "computational fluid dynamics", "boundary layer mesh", "polyhedral mesh"],
+  "version": "0"
+}

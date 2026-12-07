@@ -1,0 +1,43 @@
+# Ask the Internet Archive to keep a copy of a release's pages.
+name: archive
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "One URL to archive (for example the DOI page)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
+      - name: Collect URLs
+        run: |
+          if [ -n "${{ github.event.inputs.url }}" ]; then
+            echo "${{ github.event.inputs.url }}" > urls.txt
+          else
+            tag="${{ github.event.release.tag_name }}"
+            base="https://github.com/${{ github.repository }}"
+            echo "${{ github.event.release.html_url }}" > urls.txt
+            for f in *.md figs/*.svg; do
+              [ -f "$f" ] && [ "$f" != README.md ] && echo "$base/blob/$tag/$f" >> urls.txt
+            done
+          fi
+          cat urls.txt
+      - name: Save
+        run: |
+          while read -r u; do
+            for i in 1 2 3; do
+              loc=$(curl -s -o /dev/null -w '%{redirect_url} %{http_code}' "https://web.archive.org/save/$u")
+              echo "$u -> $loc"
+              case "$loc" in *" 200"|*" 302"|*web.archive.org/web/*) break;; esac
+              sleep 30
+            done
+            sleep 10
+          done < urls.txt
