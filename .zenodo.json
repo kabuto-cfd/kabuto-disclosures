@@ -1,6 +1,6 @@
 {
   "title": "Kabuto CFD technical disclosures",
-  "description": "Technical notes on meshing for computational fluid dynamics, published by Kabuto CFD so that the methods they describe are available to everyone. KC-DISC-0001: Ending boundary layers in a narrow gap so that one row of volume elements fits between them. KC-DISC-0002: Choosing the number of boundary layers place by place so that the layers fill a set share of a narrow gap.",
+  "description": "Technical notes on meshing and numerical methods for computational fluid dynamics, published by Kabuto CFD so that the methods they describe are available to everyone. KC-DISC-0001: Ending boundary layers in a narrow gap so that one row of volume elements fits between them. KC-DISC-0002: Choosing the number of boundary layers place by place so that the layers fill a set share of a narrow gap. KC-DISC-0003: Raising the accuracy of the convection scheme only in the core cells of narrow gaps, chosen from the mesh.",
   "upload_type": "publication",
   "publication_type": "technicalnote",
   "creators": [
@@ -17,5 +17,5 @@
     "boundary layer mesh",
     "polyhedral mesh"
   ],
-  "version": "disc-0002"
+  "version": "disc-0003"
 }
