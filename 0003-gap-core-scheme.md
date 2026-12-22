@@ -196,7 +196,7 @@ hexahedra.
 |---|---|---|---|---|
 | the model's schemes | −13.7 % | yes | 0 | 0.6 % |
 | energy central | −1.2 % | yes | 1 005 (0.27 %) | 19 % (3.9 K) |
-| energy and momentum central | +0.5 % | yes | 891 (0.24 %) | 17 % (3.5 K) |
+| energy and momentum central | +0.5 % | yes | 891 (0.24 %) | 16 % (3.5 K) |
 | energy central behind the first 15 mm, momentum in the whole gap | −5.9 % | yes | 0 | 0.7 % |
 | energy linear-upwind | −7.8 % | yes | 0 | 0.7 % |
 | energy with a nearly switched-off limiter, momentum central | −7.6 % | no: 4.3 % too much heat carried off | 0 | 0.7 % |
@@ -207,6 +207,20 @@ hexahedra.
 
 **Figure 2.** The heat sink: the error of the thermal resistance and the number of cells colder than the inlet by
 more than 1 % of the temperature difference, for the schemes in the gaps' core.
+
+![Figure 3](figs/0003-fig3-heat-sink-views.png)
+
+**Figure 3.** The heat sink with central differences for energy and momentum in the gaps' core: the temperature above that of the
+air that enters, each cell in the colour of its own value. (a) Oblique view with streamlines; the solid blue cells are those counted in the
+table. (b) From above, (c) from the side along the middle of a gap, (d) from the front. The cold cells stand in the middle of the gaps'
+first part and are gone further on, on the same mesh and with the same scheme.
+
+![Figure 4](figs/0003-fig4-three-schemes.png)
+
+**Figure 4.** The same cut, 10 mm behind the fins' fronts, for three ways: (a) with the model's schemes the false diffusion has already warmed
+the middle of the gaps, and the fins are cooled too well; (b) with central differences in the gaps' core the middle is still at the inlet's
+temperature, as it should be, and single cells swing below it; (c) with the energy equation left as it is over the first 15 mm no cell
+swings, and part of the false diffusion is back.
 
 **What this says.** The mean heat transfer of a coarse mesh is repaired at no cost in cells. The price is paid in the gaps'
 first part: there the gain and the cells that are too cold come from the same cells, and every way tried to remove
@@ -226,3 +240,19 @@ fall back to the robust scheme at poor cells. Marking the cells near two approac
 valves and pumps, and replacing the solution in a passage a few cells wide by a formula for channels from
 Cartesian-mesh programs. That the error of a narrow gap comes from the convection scheme in its core, and that central differences
 remove it between two plates, is in KC-DISC-0002.
+
+## 7. In plain words
+
+A note to keep the idea at hand; the exact statements are in sections 2 to 5.
+
+- **Why a cell comes out colder than the air that enters.** The temperature changes there faster than the mesh can follow, and the
+  scheme is asked for more than it can do. Central differences draw a straight line from one cell to the next. Where
+  the temperature climbs within a cell or two, and the flow carries heat much faster than conduction evens it out, the
+  straight line is wrong and the cell swings past the true value.
+- **It takes both.** A smooth temperature on the same coarse mesh, in the same fast flow, is no trouble. So only two or three cells
+  in a thousand are too cold, nearly all of them where the warm layer is still thin.
+- **No heat is lost.** What one cell has too little, its neighbour has too much; the sum is right. It is an error of place and not
+  of amount, and so the heat transferred can be good while single cells are not.
+- **There are three ways out, and each has its price.** Smaller cells along the flow: some fifteen times smaller here, which hardly
+  anybody can afford. An upwind scheme: no cell swings, but the temperature is smeared and the heat transfer comes out too large. Or
+  the swing is accepted where only the heat counts, and the cold cells are counted and reported.
